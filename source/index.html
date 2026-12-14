@@ -40,6 +40,14 @@ nav .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-
 nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:500}
 nav ul a{text-decoration:none}nav ul a:hover{color:var(--f)}
 @media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}}
+.cta-nav .sm{display:none}
+#mb{display:none;width:44px;height:44px;border:0;background:var(--r);border-radius:14px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none}
+#mb i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--p);transition:transform .2s,opacity .2s}
+#mb[aria-expanded=true] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}#mb[aria-expanded=true] i:nth-child(2){opacity:0}#mb[aria-expanded=true] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+#mm{display:grid;padding:8px max(5vw,16px) 20px;border-top:1px solid #f1e3ea}
+#mm[hidden]{display:none}
+#mm a,#mm button{display:flex;align-items:center;min-height:52px;font:700 18px var(--u);letter-spacing:-.02em;color:var(--p);text-decoration:none;border:0;border-bottom:1px solid #f1e3ea;background:none;padding:0;text-align:left;cursor:pointer}
+#mm button{color:var(--f);border-bottom:0}
 
 /* hero */
 .hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -135,6 +143,7 @@ nav .logo .dot{animation:drop 1.1s cubic-bezier(.3,1,.5,1) .3s both}
 .card:nth-child(6n+4) .plus{background:var(--s);color:var(--p)}
 .plus:hover{background:var(--f);color:#fff}
 .hint{font-size:13px;opacity:.85;padding-right:56px}
+.hint .tp{display:none}@media(hover:none){.hint .hv{display:none}.hint .tp{display:inline}}
 .vis{flex:1;display:grid;place-items:center;min-height:170px}
 .back .cap{font-size:14px;color:var(--pc);padding-right:56px}
 .back .cap b{color:var(--p)}
@@ -180,6 +189,93 @@ nav .logo .dot{animation:drop 1.1s cubic-bezier(.3,1,.5,1) .3s both}
 .v-cam .cr{position:absolute;width:18px;height:18px;border:3px solid var(--p)}
 .v-cam .rec{position:absolute;top:10px;right:12px;font:700 12px var(--u);display:flex;align-items:center;gap:6px}
 .v-cam .rec::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--f)}
+
+/* ===== téléphone ===== */
+.car-nav{display:none}
+.nw{white-space:nowrap}
+@media(max-width:700px){
+  body{font-size:16px}
+  .band{padding:44px 18px}
+  nav .in{padding:10px 16px;gap:10px}
+  .logo{font-size:26px}
+  .cta-nav{min-height:44px;padding:10px 18px;font-size:14px}
+  .cta-nav .lg{display:none}.cta-nav .sm{display:inline}
+  #mb{display:flex}
+  h1{font-size:clamp(34px,10vw,44px)}
+  h2{font-size:clamp(27px,8vw,34px)}
+  .lead{font-size:17px}
+  .hero .in{gap:28px}
+  .hero p.lead{margin:16px 0 22px}
+  .hero .cta{flex-direction:column}
+  .hero .cta .btn{width:100%;justify-content:center}
+  .stage{border-radius:28px}
+  .win{left:7%;top:8%;width:64%}
+  .gcard{right:5%;top:36%;width:50%;font-size:11px;padding:9px 11px}
+  .gcard b{font-size:12px}
+  .bub{font-size:12px;padding:8px 11px}
+  .bub.q{left:5%;bottom:24%;max-width:56%}
+  .bub.a{left:9%;bottom:9%}
+  .ibe{width:25%;right:7%;bottom:6%}
+  .rib{padding:14px 0;font-size:14px}
+  .head{margin-bottom:22px}
+  /* cartes en carrousel horizontal */
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:16px 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .grid::-webkit-scrollbar{display:none}
+  .card{flex:0 0 84%;scroll-snap-align:center}
+  .face{min-height:380px;padding:22px}
+  .car-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px;font:700 14px var(--u)}
+  .car-nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--p);background:#fff;display:grid;place-items:center;cursor:pointer}
+  .car-nav svg{width:20px;height:20px;stroke:var(--p);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  /* créateurs */
+  .inbox{padding:14px;border-radius:22px}
+  .msg{padding:10px;gap:10px}
+  .msg b{font-size:14px}
+  .tag{font-size:10px;padding:5px 8px}
+  /* étapes : ibé à gauche, texte à droite */
+  .steps{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:26px}
+  .step{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:20px;align-items:start}
+  .step .n{width:60px;margin:0;grid-row:span 2}
+  .step h3{font-size:18px;margin-top:8px}
+  .step p{margin-top:4px;font-size:15px}
+  /* FAQ */
+  summary{max-width:100%;padding:14px 16px;font-size:16px}
+  details .ans{max-width:94%;padding:14px 16px}
+  /* pourquoi */
+  .why div{padding:20px 0}
+  .why p{font-size:16px}
+  /* contact */
+  .dm{padding:18px;margin-top:20px}
+  .dm b{font-size:21px}
+  .ig{width:100%;justify-content:center}
+  form{padding:18px;border-radius:22px}
+  form .btn{width:100%;justify-content:center}
+  footer .in{flex-direction:column;align-items:flex-start;gap:12px}
+  /* ibé et flèche plus discrètes */
+  #gb{width:48px;height:48px}
+  #bub{font-size:13px;max-width:180px;margin-bottom:30px}
+  #up{width:46px;height:46px}
+}
+
+/* newsletter */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nl{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
+.nl[hidden]{display:none}
+.nl-bg{position:absolute;inset:0;background:rgba(58,13,43,.55)}
+.nl-box{position:relative;width:min(480px,100%);background:#fff;color:var(--p);border-radius:28px;padding:34px 28px 26px;text-align:center;box-shadow:0 30px 60px rgba(58,13,43,.35);animation:nlin .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes nlin{from{transform:translateY(30px) scale(.96);opacity:0}}
+.nl-box h2{font-size:clamp(26px,6vw,34px);margin:6px 0 10px}
+.nl-box p{margin:0 0 18px;color:var(--pc)}
+.nl-ibe{width:84px;margin:-74px auto 0}
+.nl-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--r);color:var(--p);font:700 26px/1 var(--u);cursor:pointer}
+.nl-row{display:flex;gap:8px;flex-wrap:wrap}
+.nl-row input{flex:1 1 200px}
+.nl-row .btn{flex:1 1 auto;justify-content:center}
+#nlf .rgpd{margin-top:12px;text-align:left}
+#nl-msg{margin-top:12px;font-weight:700}
+#nl-msg:empty{display:none}
+.nl-foot{background:none;border:0;color:#fff;font:inherit;text-decoration:underline;cursor:pointer;padding:0;min-height:44px;text-align:left}
+@media(max-width:700px){.nl{place-items:end center;padding:0}.nl-box{width:100%;border-radius:28px 28px 0 0;padding:30px 18px calc(22px + env(safe-area-inset-bottom,0px))}.nl-ibe{width:70px;margin-top:-62px}}
+@media(prefers-reduced-motion:reduce){.nl-box{animation:none}}
 
 /* page service */
 #detail .hero2{background:var(--f);color:#fff}
@@ -290,9 +386,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--f);outline:none}
 textarea{min-height:120px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:inline-flex;align-items:center;gap:8px;font-weight:500;background:var(--r);padding:8px 14px;border-radius:99px;min-height:44px;cursor:pointer}
-.chips input{width:18px;height:18px;min-height:0;accent-color:var(--f)}
+.chips input{width:20px;height:20px;min-height:0;padding:0;flex:none;accent-color:var(--f)}
 .rgpd{font-size:13px;color:var(--pc);font-weight:400;display:flex;gap:10px;align-items:flex-start}
-.rgpd input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--f)}
+.rgpd input{width:22px;height:22px;min-height:0;margin-top:0;padding:0;flex:none;accent-color:var(--f)}
 #ok{display:none;background:var(--s);color:var(--p);border-radius:16px;padding:14px 18px;font-weight:700}
 
 footer{background:var(--p);color:#f3dbe6;padding:40px max(5vw,16px);font-size:14px}
@@ -314,7 +410,17 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
       <li><a href="#ia">L'IA</a></li>
       <li><a href="#pourquoi">Pourquoi nous</a></li>
     </ul>
-    <a class="btn main" href="#contact">Demander un devis</a>
+    <a class="btn main cta-nav" href="#contact"><span class="lg">Demander un devis</span><span class="sm">Devis</span></a>
+    <button id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+  </div>
+  <div id="mm" hidden>
+    <a href="#services">Services</a>
+    <a href="#createurs">Créateurs</a>
+    <a href="#methode">Méthode</a>
+    <a href="#ia">L'IA</a>
+    <a href="#pourquoi">Pourquoi nous</a>
+    <a href="#contact">Contact</a>
+    <button type="button" class="nl-open">Newsletter IA</button>
   </div>
 </nav>
 
@@ -350,6 +456,7 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
       <p class="lead" style="margin:0">Choisissez un service ou combinez-les. Chaque projet commence par un échange gratuit.</p>
     </div>
     <div class="grid" id="cards"></div>
+    <div class="car-nav" aria-label="Parcourir les services"><button type="button" id="cp" aria-label="Service précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="cc">1 / 6</span><button type="button" id="cn" aria-label="Service suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </section>
 
@@ -392,7 +499,7 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
 
 <section class="band" id="pourquoi">
   <div class="in">
-    <h2>Pourquoi <span class="logo inl" role="img" aria-label="ibmotion"><span class="ib">ıb<svg class="dot" viewBox="0 0 44 30" aria-hidden="true"><circle cx="8" cy="27" r="2" fill="currentColor" opacity=".4"/><circle cx="15" cy="22" r="3.2" fill="currentColor" opacity=".7"/><circle cx="30" cy="12" r="11" fill="currentColor"/><g class="eye"><ellipse cx="26.3" cy="12" rx="2.8" ry="3.7" fill="#fff"/><circle class="pu" cx="26.8" cy="13.5" r="1.6" fill="#3A0D2B"/></g><g class="eye"><ellipse cx="33.7" cy="12" rx="2.8" ry="3.7" fill="#fff"/><circle class="pu" cx="34.2" cy="13.5" r="1.6" fill="#3A0D2B"/></g></svg></span><span class="mo">motion</span></span>&nbsp;?</h2>
+    <h2>Pourquoi <span class="nw"><span class="logo inl" role="img" aria-label="ibmotion"><span class="ib">ıb<svg class="dot" viewBox="0 0 44 30" aria-hidden="true"><circle cx="8" cy="27" r="2" fill="currentColor" opacity=".4"/><circle cx="15" cy="22" r="3.2" fill="currentColor" opacity=".7"/><circle cx="30" cy="12" r="11" fill="currentColor"/><g class="eye"><ellipse cx="26.3" cy="12" rx="2.8" ry="3.7" fill="#fff"/><circle class="pu" cx="26.8" cy="13.5" r="1.6" fill="#3A0D2B"/></g><g class="eye"><ellipse cx="33.7" cy="12" rx="2.8" ry="3.7" fill="#fff"/><circle class="pu" cx="34.2" cy="13.5" r="1.6" fill="#3A0D2B"/></g></svg></span><span class="mo">motion</span></span>&nbsp;?</span></h2>
     <div class="why">
       <div><h3>Une seule interlocutrice</h3><p>Vous parlez toujours à la même personne, du premier appel à la livraison. Pas de standard, pas de sous-traitance cachée.</p></div>
       <div><h3>Des devis clairs, sans jargon</h3><p>Avant de commencer, vous savez ce qui est livré, dans quel délai, combien d'allers-retours sont inclus et s'il y a des frais récurrents.</p></div>
@@ -431,6 +538,25 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
 </main>
 <main id="detail" hidden></main>
 
+
+<div id="nl" class="nl" hidden>
+  <div class="nl-bg" data-close></div>
+  <div class="nl-box" role="dialog" aria-modal="true" aria-labelledby="nl-t">
+    <button type="button" class="nl-x" data-close aria-label="Fermer">×</button>
+    <div class="nl-ibe" id="nlIbe"></div>
+    <h2 id="nl-t">Ne ratez rien sur l'IA</h2>
+    <p>Recevez en premier les dates des prochaines formations IA.</p>
+    <form id="nlf" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="newsletter">
+      <p hidden><label>Ne pas remplir<input name="bot-field"></label></p>
+      <label for="nl-mail" class="sr">Votre e-mail</label>
+      <div class="nl-row"><input id="nl-mail" name="email" type="email" autocomplete="email" placeholder="Votre e-mail" required><button class="btn main" type="submit">Je m'inscris</button></div>
+      <label class="rgpd" for="nl-ok"><input type="checkbox" id="nl-ok" name="consentement" value="oui" required><span>J'accepte de recevoir la newsletter. <a href="confidentialite.html">Confidentialité</a></span></label>
+      <div id="nl-msg" role="status"></div>
+    </form>
+  </div>
+</div>
+
 <div id="guide"><button id="gb" type="button" aria-label="ibé, la mascotte : cliquez pour un petit conseil"></button><div id="bub" role="status"></div></div>
 
 <button id="up" type="button" aria-label="Remonter en haut de la page"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -442,6 +568,7 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
     <span><a href="https://www.instagram.com/ibmotion_/" target="_blank" rel="noopener">Instagram @ibmotion_</a> : envoyez « MOUVEMENT » en DM</span>
     <span><a href="https://www.linkedin.com/in/ibtissem-hadjadji-74a266239/" target="_blank" rel="noopener">LinkedIn</a></span>
     <span><a href="mailto:contact@ibmotion.fr">contact@ibmotion.fr</a></span>
+    <button type="button" class="nl-open nl-foot">Recevoir la newsletter IA</button>
     <div class="legal"><span>© 2026 ibmotion, entrepreneur individuel</span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Politique de confidentialité</a></div>
   </div>
 </footer>
@@ -509,7 +636,7 @@ const S=[
    inc:[['Un shooting sur place','En Île-de-France, dans votre lieu, à l\'heure qui vous arrange.'],['Des photos retouchées','Prêtes pour Google, Instagram et votre site.'],['Des vidéos courtes','Pour vos Reels et stories.'],['Des droits d\'utilisation clairs','Vous savez exactement où et comment utiliser les images.']],
    good:'Les droits d\'utilisation des photos sont précisés par écrit dans le devis. Aucune musique protégée dans les vidéos : uniquement des morceaux libres de droits.'}
 ];
-document.getElementById('cards').innerHTML=S.map(s=>`<article class="card" tabindex="0" aria-label="${s.t}">${s.fav?`<span class="fav">${s.fav}</span>`:''}<div class="flip"><div class="face front"><div class="ic"><svg viewBox="0 0 24 24">${ic[s.i]}</svg></div><h3>${s.t}</h3><p>${s.d}</p><div class="pts">${s.p.map(x=>`<span>${x}</span>`).join('')}</div><span class="hint">Survolez pour voir un exemple</span></div><div class="face back"><div class="vis">${V[s.i]}</div><p class="cap">${s.cap}</p></div></div><a class="plus" href="#service-${s.id}" aria-label="En savoir plus : ${s.t}">+</a></article>`).join('');
+document.getElementById('cards').innerHTML=S.map(s=>`<article class="card" tabindex="0" aria-label="${s.t}">${s.fav?`<span class="fav">${s.fav}</span>`:''}<div class="flip"><div class="face front"><div class="ic"><svg viewBox="0 0 24 24">${ic[s.i]}</svg></div><h3>${s.t}</h3><p>${s.d}</p><div class="pts">${s.p.map(x=>`<span>${x}</span>`).join('')}</div><span class="hint"><span class="hv">Survolez pour voir un exemple</span><span class="tp">Touchez pour voir un exemple</span></span></div><div class="face back"><div class="vis">${V[s.i]}</div><p class="cap">${s.cap}</p></div></div><a class="plus" href="#service-${s.id}" aria-label="En savoir plus : ${s.t}">+</a></article>`).join('');
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',e=>{if(!e.target.closest('a'))c.classList.toggle('on')}));
 
 const home=document.getElementById('home'),det=document.getElementById('detail');
@@ -534,6 +661,14 @@ document.getElementById('faq').innerHTML=F.map((q,i)=>`<details${i?'':' open'}><
 
 document.getElementById('chips').innerHTML=S.map((s,i)=>`<label for="c${i}"><input type="checkbox" id="c${i}" value="${s.t}">${s.t}</label>`).join('');
 
+const live=/(^|\.)ibmotion\.fr$|netlify\.app$/.test(location.hostname);
+const send=(form,out,okMsg,done)=>{
+  if(!live){out.textContent='Aperçu : ce formulaire fonctionnera sur le site en ligne. Rien n\'a été envoyé.';return}
+  out.textContent='Envoi en cours…';
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+    .then(res=>{if(!res.ok)throw 0;out.textContent=okMsg;form.reset();done&&done()})
+    .catch(()=>{out.textContent='Oups, l\'envoi n\'a pas marché. Écrivez-nous à contact@ibmotion.fr.'});
+};
 const f=document.getElementById('f'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{
   e.preventDefault();
@@ -541,11 +676,7 @@ f.addEventListener('submit',e=>{
   if(!f.nom.value.trim()||!f.mail.value.includes('@')){ok.textContent='Indiquez votre nom et un e-mail valide.';return}
   if(!document.getElementById('ok-rgpd').checked){ok.textContent='Cochez la case de consentement pour continuer.';return}
   document.getElementById('svc').value=[...document.querySelectorAll('#chips input:checked')].map(x=>x.value).join(', ');
-  if(!/(^|\.)ibmotion\.fr$|netlify\.app$/.test(location.hostname)){ok.textContent='Aperçu : le formulaire fonctionnera une fois le site en ligne. Rien n\'a été envoyé.';return}
-  ok.textContent='Envoi en cours…';
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-    .then(res=>{if(!res.ok)throw 0;ok.textContent='Merci ! Votre demande est bien partie. Réponse sous 24 h.';f.reset()})
-    .catch(()=>{ok.textContent='Oups, l\'envoi n\'a pas marché. Écrivez-nous à contact@ibmotion.fr.'});
+  send(f,ok,'Merci ! Votre demande est bien partie. Réponse sous 24 h.');
 });
 const mk=(body,pu='#3A0D2B',dots='#3A0D2B')=>`<svg class="ib-svg" viewBox="0 0 124 124" data-m="joie" aria-hidden="true"><ellipse cx="64" cy="116" rx="28" ry="5" fill="#3A0D2B" opacity=".12"/><circle cx="16" cy="96" r="7" fill="#FFC72C" opacity=".6"/><circle cx="4" cy="108" r="4.5" fill="#FFC72C" opacity=".35"/><g class="bd"><circle cx="64" cy="62" r="44" fill="${body}"/><ellipse cx="44" cy="38" rx="12" ry="7" fill="#fff" opacity=".5" transform="rotate(-30 44 38)"/><g class="eye el"><ellipse cx="50" cy="60" rx="10" ry="13" fill="#fff"/><circle class="pu" cx="52" cy="65" r="5.5" fill="${pu}"/></g><g class="eye er"><ellipse cx="78" cy="60" rx="10" ry="13" fill="#fff"/><circle class="pu" cx="80" cy="65" r="5.5" fill="${pu}"/></g><path class="wk" d="M69 63q9 -7 18 0" stroke="${pu}" stroke-width="4" fill="none" stroke-linecap="round"/><path class="m joie" d="M54 84q10 9 20 0" stroke="${pu}" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse class="m surprise" cx="64" cy="87" rx="5" ry="6.5" fill="${pu}"/><path class="m pense" d="M58 87h12" stroke="${pu}" stroke-width="3.5" stroke-linecap="round"/></g><g class="m pense td"><circle cx="98" cy="14" r="4" fill="${dots}"/><circle cx="108" cy="14" r="4" fill="${dots}"/><circle cx="118" cy="14" r="4" fill="${dots}"/></g><text class="m question" x="104" y="26" font-family="Unbounded,sans-serif" font-weight="800" font-size="26" fill="${dots}">?</text></svg>`;
 const MO=['wink','pense','question','joie'];
@@ -566,13 +697,45 @@ const wink=(w,svg)=>{mood(svg,'wink');w.classList.remove('jp');void w.offsetWidt
 const hi=document.getElementById('heroIbe');hi.addEventListener('pointerenter',()=>wink(hi,hi.firstChild));hi.addEventListener('click',()=>wink(hi,hi.firstChild));
 // le guide
 const guide=document.getElementById('guide'),bub=document.getElementById('bub'),gs=gb.firstChild;
-const SAY={services:['Survolez les cartes, elles se retournent !','wink'],createurs:['Votre agent IA, c\'est un peu moi.','joie'],methode:['4 étapes, c\'est tout.','joie'],ia:['Une question sur l\'IA ?','pense'],pourquoi:['Pourquoi nous ? Bonne question.','question'],contact:['On se met en mouvement ?','surprise'],detail:['Une question ? Écrivez-nous !','joie']};
+const SAY={services:[matchMedia('(hover:none)').matches?'Touchez les cartes, elles se retournent !':'Survolez les cartes, elles se retournent !','wink'],createurs:['Votre agent IA, c\'est un peu moi.','joie'],methode:['4 étapes, c\'est tout.','joie'],ia:['Une question sur l\'IA ?','pense'],pourquoi:['Pourquoi nous ? Bonne question.','question'],contact:['On se met en mouvement ?','surprise'],detail:['Une question ? Écrivez-nous !','joie']};
 let bt;const say=k=>{const x=SAY[k];if(!x)return;bub.textContent=x[0];mood(gs,x[1]);bub.classList.add('show');clearTimeout(bt);bt=setTimeout(()=>{bub.classList.remove('show');if(x[1]!=='pense')mood(gs,'joie')},4200)};
 let last='';const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.target.id!==last){last=e.target.id;say(last)}})},{rootMargin:'-45% 0px -45% 0px'});
 ['services','createurs','methode','ia','pourquoi','contact'].forEach(id=>io.observe(document.getElementById(id)));
 gb.addEventListener('click',()=>{wink(gb,gs);say(last||'services')});
 window.addEventListener('scroll',()=>guide.classList.toggle('show',window.scrollY>450||!det.hidden),{passive:true});
 window.addEventListener('hashchange',()=>{if(!det.hidden){guide.classList.add('show');setTimeout(()=>say('detail'),400)}});
+
+// menu mobile
+const mb=document.getElementById('mb'),mm=document.getElementById('mm');
+const menu=o=>{mm.hidden=!o;mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')};
+mb.addEventListener('click',()=>menu(mm.hidden));
+mm.addEventListener('click',e=>{if(e.target.closest('a,button'))menu(false)});
+// carrousel des services (téléphone)
+const cards=document.getElementById('cards'),cc=document.getElementById('cc');
+const cur=()=>{const w=cards.firstElementChild.getBoundingClientRect().width+14;return Math.round(cards.scrollLeft/w)};
+const go=i=>{const c=cards.children[Math.max(0,Math.min(S.length-1,i))];cards.scrollTo({left:c.offsetLeft-cards.offsetLeft-(cards.clientWidth-c.clientWidth)/2,behavior:RM?'auto':'smooth'})};
+cards.addEventListener('scroll',()=>{cc.textContent=(cur()+1)+' / '+S.length},{passive:true});
+document.getElementById('cp').addEventListener('click',()=>go(cur()-1));
+document.getElementById('cn').addEventListener('click',()=>go(cur()+1));
+cards.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur()+1)}else if(e.key==='ArrowLeft'){go(cur()-1)}});
+// newsletter
+const nl=document.getElementById('nl'),nlf=document.getElementById('nlf'),nlm=document.getElementById('nl-msg');
+document.getElementById('nlIbe').innerHTML=mk('#E8175D','#3A0D2B','#FF6A13').replace('data-m="joie"','data-m="wink"');
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let lastFocus=null;
+const openNl=()=>{if(!nl.hidden)return;lastFocus=document.activeElement;nl.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('nl-mail').focus(),50)};
+const closeNl=()=>{if(nl.hidden)return;nl.hidden=true;document.body.style.overflow='';if(store('ibm-nl')!=='inscrit')store('ibm-nl',String(Date.now()));lastFocus&&lastFocus.focus&&lastFocus.focus()};
+nl.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeNl()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nl.hidden)closeNl();if(e.key==='Tab'&&!nl.hidden){const q=[...nl.querySelectorAll('button,input,a')].filter(x=>x.offsetParent);const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+document.querySelectorAll('.nl-open').forEach(b=>b.addEventListener('click',openNl));
+nlf.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!nlf.email.value.includes('@')){nlm.textContent='Indiquez un e-mail valide.';return}
+  if(!document.getElementById('nl-ok').checked){nlm.textContent='Cochez la case pour confirmer votre inscription.';return}
+  send(nlf,nlm,'C\'est noté, merci ! Vous recevrez nos prochaines actus IA.',()=>{store('ibm-nl','inscrit');setTimeout(closeNl,2200)});
+});
+const seen=store('ibm-nl');
+if(seen!=='inscrit'&&!(seen&&Date.now()-Number(seen)<14*864e5))setTimeout(openNl,5000);
 route();
 }
 </script>

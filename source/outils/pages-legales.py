@@ -59,6 +59,9 @@ pc=f'''<p>Dernière mise à jour : décembre 2026.</p>
 <p>Quand vous remplissez le formulaire de contact, nous recevons : votre nom, votre activité, votre e-mail, les services qui vous intéressent et votre message.</p>
 <p>Ces informations servent uniquement à répondre à votre demande et, si vous le souhaitez, à vous envoyer un devis. Elles ne sont ni vendues, ni louées, ni utilisées pour de la publicité.</p>
 <p>Base légale : votre demande de contact et les échanges avant un éventuel contrat (article 6.1.b du RGPD).</p>
+<h2>La newsletter</h2>
+<p>Si vous vous inscrivez à la newsletter, nous recevons uniquement votre adresse e-mail. Elle sert à vous envoyer nos actualités sur les formations et ateliers IA, au plus une fois par mois.</p>
+<p>Base légale : votre consentement (article 6.1.a du RGPD), donné en cochant la case prévue. Chaque e-mail contient un lien de désinscription, et vous pouvez aussi écrire à <a href="mailto:contact@ibmotion.fr">contact@ibmotion.fr</a>. Votre adresse est conservée jusqu'à votre désinscription, puis supprimée.</p>
 <h2>Qui y a accès ?</h2>
 <p>Seule Ibtissem Hadjadji lit vos messages. Pour fonctionner, le site s'appuie sur deux prestataires :</p>
 <ul>
@@ -68,7 +71,7 @@ pc=f'''<p>Dernière mise à jour : décembre 2026.</p>
 <h2>Combien de temps ?</h2>
 <p>Vos messages sont conservés au maximum 3 ans après notre dernier échange, puis supprimés. Si vous devenez client, les documents comptables (devis, factures) sont conservés 10 ans, comme la loi l'exige.</p>
 <h2>Cookies et statistiques</h2>
-<p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Les polices de caractères sont hébergées sur le site lui-même : aucune donnée n'est envoyée à Google Fonts.</p>
+<p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Il garde seulement, dans votre navigateur, le fait que vous avez déjà fermé la fenêtre de newsletter, pour ne pas vous la montrer à chaque visite. Les polices de caractères sont hébergées sur le site lui-même : aucune donnée n'est envoyée à Google Fonts.</p>
 <h2>Vos droits</h2>
 <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation. Écrivez simplement à <a href="mailto:contact@ibmotion.fr">contact@ibmotion.fr</a> : nous répondons sous un mois au plus tard.</p>
 <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL : <a href="https://www.cnil.fr/fr/plaintes">cnil.fr/fr/plaintes</a>.</p>
