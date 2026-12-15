@@ -384,6 +384,7 @@ label{display:grid;gap:6px;font-weight:700;font-size:14px}
 input,select,textarea{font:16px 'DM Sans',sans-serif;color:var(--p);background:#fff;border:2px solid #ead3de;border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--f);outline:none}
 textarea{min-height:120px;resize:vertical}
+#f{scroll-margin-top:90px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:inline-flex;align-items:center;gap:8px;font-weight:500;background:var(--r);padding:8px 14px;border-radius:99px;min-height:44px;cursor:pointer}
 .chips input{width:20px;height:20px;min-height:0;padding:0;flex:none;accent-color:var(--f)}
@@ -521,6 +522,7 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
       <input type="hidden" name="form-name" value="contact">
       <p hidden><label>Ne pas remplir<input name="bot-field"></label></p>
       <input type="hidden" name="services" id="svc">
+      <label for="qui">Vous êtes<select id="qui" name="profil" required><option value="">Choisissez</option><option>Créateur ou influenceur</option><option>Commerçant ou TPE</option><option>Indépendant</option><option>Autre</option></select></label>
       <div class="row">
         <label for="nom">Votre nom<input id="nom" name="nom" autocomplete="name" required></label>
         <label for="act">Votre activité<input id="act" name="activite" placeholder="Coiffure, restaurant, artisan…"></label>
@@ -659,7 +661,12 @@ const F=[
 ];
 document.getElementById('faq').innerHTML=F.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><div class="ans">${q[1]}</div></details>`).join('');
 
-document.getElementById('chips').innerHTML=S.map((s,i)=>`<label for="c${i}"><input type="checkbox" id="c${i}" value="${s.t}">${s.t}</label>`).join('');
+const CH=[...S.map(s=>[s.id,s.t]),['marque','Stratégie de marque'],['formation','Liste d\'attente formation IA']];
+document.getElementById('chips').innerHTML=CH.map(([k,t],i)=>`<label for="c${i}"><input type="checkbox" id="c${i}" data-k="${k}" value="${t}">${t}</label>`).join('');
+// lien depuis Instagram : ?besoin=site|com|google|auto|ia|photo|marque|formation
+const besoin=new URLSearchParams(location.search).get('besoin');
+const preBox=besoin&&document.querySelector(`#chips input[data-k="${CSS.escape(besoin)}"]`);
+if(preBox)preBox.checked=true;
 
 const live=/(^|\.)ibmotion\.fr$|netlify\.app$/.test(location.hostname);
 const send=(form,out,okMsg,done)=>{
@@ -673,6 +680,7 @@ const f=document.getElementById('f'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{
   e.preventDefault();
   ok.style.display='block';
+  if(!f.qui.value){ok.textContent='Dites-nous qui vous êtes.';return}
   if(!f.nom.value.trim()||!f.mail.value.includes('@')){ok.textContent='Indiquez votre nom et un e-mail valide.';return}
   if(!document.getElementById('ok-rgpd').checked){ok.textContent='Cochez la case de consentement pour continuer.';return}
   document.getElementById('svc').value=[...document.querySelectorAll('#chips input:checked')].map(x=>x.value).join(', ');
@@ -735,8 +743,9 @@ nlf.addEventListener('submit',e=>{
   send(nlf,nlm,'C\'est noté, merci ! Vous recevrez nos prochaines actus IA.',()=>{store('ibm-nl','inscrit');setTimeout(closeNl,2200)});
 });
 const seen=store('ibm-nl');
-if(seen!=='inscrit'&&!(seen&&Date.now()-Number(seen)<14*864e5))setTimeout(openNl,5000);
+if(!besoin&&seen!=='inscrit'&&!(seen&&Date.now()-Number(seen)<14*864e5))setTimeout(openNl,5000);
 route();
+if(besoin)setTimeout(()=>f.scrollIntoView(),60);
 }
 </script>
 </body>
