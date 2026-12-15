@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Site vitrine ibMotion</title>
-<meta name="claude:search" content="Site vitrine d'un studio créatif IA pour créateurs, indépendants et TPE : jeux et outils interactifs, automatisations, stratégie sur 12 mois. Page d'accueil avec mini-jeu, trois offres, démos interactives, méthode et formulaire de contact. Style pop sur fond blanc, framboise, soleil, orange et prune, avec une mascotte ronde. Landing page, one-page d'agence.">
+<meta name="claude:search" content="Site vitrine d'un studio créatif IA pour créateurs, indépendants et TPE : QG d'agents IA, outils interactifs, automatisations, stratégie sur 12 mois. Page d'accueil avec un QG d'agents IA cliquable, trois offres, démos interactives, méthode et formulaire de contact. Style pop sur fond blanc, framboise, soleil, orange et prune, avec une mascotte ronde. Landing page, one-page d'agence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@1,600;1,800&family=Unbounded:wght@500;700;800&display=swap">
 <style>
@@ -398,17 +398,23 @@ footer .logo .ib{color:var(--o)}footer .logo .mo{color:#fff}footer .dot{color:va
 footer a{color:#fff}
 footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid rgba(255,255,255,.2);padding-top:16px;color:#d9b8c9}
 
-/* jeu du hero */
-.stage button.ibe{border:0;background:none;padding:0;z-index:2}
-.stage .hud{position:absolute;left:5%;top:5%;right:5%;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:3}
-.hud .sc{background:#fff;color:var(--p);border-radius:99px;padding:8px 14px;font:800 14px var(--u)}
-.hud .go[hidden]{display:none}
-.hud .go{min-height:44px;padding:8px 18px;font-size:14px;background:var(--p);border-color:var(--p);color:#fff}
-.stage .ibe.play{animation:none;transition:left .25s cubic-bezier(.3,1.4,.5,1),top .25s cubic-bezier(.3,1.4,.5,1);width:20%;right:auto;bottom:auto}
-.stage .msgx{position:absolute;left:6%;right:6%;bottom:6%;z-index:3;background:#fff;color:var(--p);border-radius:20px;padding:12px 16px;font-weight:700;font-size:15px;box-shadow:0 10px 24px rgba(58,13,43,.18)}
-.stage .msgx:empty{display:none}
-.pop{position:absolute;z-index:4;font:800 22px var(--u);color:#fff;pointer-events:none;animation:pop .7s ease-out forwards}
-@keyframes pop{to{transform:translateY(-40px);opacity:0}}
+.stage .hud{position:absolute;left:4%;top:4%;right:4%;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:3}
+.hud span{background:#fff;color:var(--p);border-radius:99px;padding:7px 13px;font:800 13px var(--u)}
+.hud span.fk{background:transparent;color:#fff;font:500 12px 'DM Sans',sans-serif;padding:0}
+.qg{position:absolute;left:4%;right:4%;top:15%;bottom:21%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;z-index:2}
+.room{position:relative;border-radius:18px;background:#fff;background-image:linear-gradient(rgba(58,13,43,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(58,13,43,.05) 1px,transparent 1px);background-size:14px 14px;border:3px solid var(--p);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 4px 4px;min-height:0}
+.room.me{background-color:var(--s)}
+.room .rl{position:absolute;top:6px;left:6px;right:6px;font:800 11px var(--u);letter-spacing:-.01em;line-height:1.15}
+.room .desk{width:62%;height:9px;border-radius:5px;background:var(--p);opacity:.85;margin-top:-4px}
+.ag{width:54%;max-width:74px;border:0;background:none;padding:0;cursor:pointer;position:relative;animation:bo 1.8s ease-in-out infinite}
+.ag:nth-child(odd){animation-delay:.5s}
+.ag .st{position:absolute;right:6%;top:8%;width:11px;height:11px;border-radius:50%;background:#2fbf71;border:2px solid #fff;z-index:2}
+.ag.on .ib-svg .bd{transform:scale(1.08)}
+.qbub{position:absolute;z-index:5;left:50%;bottom:calc(100% - 22px);transform:translateX(-50%);width:max-content;max-width:min(190px,30vw);background:#fff;color:var(--p);border:2px solid var(--p);border-radius:14px 14px 14px 4px;padding:6px 10px;font:700 12px/1.3 'DM Sans',sans-serif;box-shadow:0 8px 18px rgba(58,13,43,.2);animation:nlin .3s ease-out}
+.stage .msgx{position:absolute;left:4%;right:4%;bottom:4%;z-index:3;background:#fff;color:var(--p);border-radius:18px;padding:10px 14px;font-size:14px;line-height:1.35;box-shadow:0 10px 24px rgba(58,13,43,.18);min-height:58px}
+.stage .msgx b{font-family:var(--u);font-size:13px}
+@media(max-width:700px){.room .rl{font-size:9px}.qbub{font-size:11px}.stage .msgx{font-size:13px;padding:8px 12px}.hud span{font-size:11px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.ag{animation:none}}
 /* labo */
 .labo{background:var(--s)}
 .labo .lead{color:var(--p)}
@@ -420,10 +426,11 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{min-height:44px;border:2px solid var(--p);background:#fff;color:var(--p);border-radius:99px;padding:8px 14px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
 .opts button:hover{background:var(--r)}
-.qz-q{font-weight:700}
-.qz-r{background:var(--f);color:#fff;border-radius:20px;padding:16px}
-.qz-r b{font-family:var(--u);display:block;font-size:18px;margin-bottom:4px}
-.again{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0;min-height:44px}
+.v-cal2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.v-cal2 span{aspect-ratio:1;border-radius:10px;background:#fbf2f6;transition:background .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.v-cal2 span.on{transform:scale(1.08)}
+.v-cal2 small{font-size:11px;text-align:center;color:var(--pc)}
+.cal-l{min-height:44px;font-size:14px;color:var(--pc)}
 .map{position:relative;border-radius:20px;background:#fbf2f6;overflow:hidden;aspect-ratio:4/3}
 .map svg.rd{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;width:44px;height:44px;margin:-40px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer}
@@ -442,11 +449,10 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
 .v-year .q i{font:800 13px var(--u);font-style:normal;border-radius:12px;padding:8px 0;text-align:center;color:#fff}
 .v-year .q:nth-child(1) i{background:var(--f)}.v-year .q:nth-child(2) i{background:var(--o)}.v-year .q:nth-child(3) i{background:var(--s);color:var(--p)}.v-year .q:nth-child(4) i{background:var(--p)}
 .v-year .q span{background:#fbf2f6;border-radius:12px;padding:8px 12px}
-.v-game{width:100%;aspect-ratio:16/10;border-radius:18px;background:var(--f);position:relative;overflow:hidden}
-.v-game .s{position:absolute;right:-12%;top:-20%;width:56%;aspect-ratio:1;border-radius:50%;background:var(--s)}
-.v-game .sc{position:absolute;left:8px;top:8px;background:#fff;border-radius:99px;padding:5px 10px;font:800 12px var(--u)}
-.v-game .b{position:absolute;width:26%;left:38%;top:32%;animation:bo 1.6s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.v-game .b,.pop{animation:none}}
+.v-qg{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.v-qg div{aspect-ratio:1;border:2px solid var(--p);border-radius:12px;display:grid;place-items:end center;padding:4px;font:800 10px var(--u);background:#fff;position:relative}
+.v-qg div b{position:absolute;top:5px;left:6px;font-size:10px}
+.v-qg svg{width:56%}
 @media(max-width:700px){.demo{padding:18px;border-radius:22px}.hud .sc{font-size:12px;padding:6px 10px}}
 </style>
 </head>
@@ -478,23 +484,23 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
   <div class="in">
     <div>
       <h1>On met votre marque en mouvement</h1>
-      <p class="lead">Studio créatif IA. On fabrique les jeux, les outils et les automatisations qui font parler de votre marque et vous rendent du temps.</p>
+      <p class="lead">Studio créatif IA. On construit votre QG d'agents IA : veille, rédaction, DM, planning. Ils travaillent, vous validez.</p>
       <div class="cta">
         <a class="btn main" href="#contact">Parlons de votre projet</a>
-        <a class="btn" href="#labo">Essayer le Labo</a>
+        <a class="btn" href="#labo">Voir le Labo</a>
       </div>
       <small>Pour les créateurs, les indépendants et les TPE, à Paris et à distance.</small>
     </div>
-    <div class="stage" id="game" aria-label="Mini-jeu : attrapez ibé">
+    <div class="stage" id="qgs" aria-label="Exemple de QG d'agents IA, cliquez sur un agent">
       <div class="sun" aria-hidden="true"></div><div class="org" aria-hidden="true"></div>
-      <div class="hud"><span class="sc" id="gsc" aria-live="polite">Attrapez ibé</span><button type="button" class="btn go" id="ggo">Jouer</button></div>
-      <button type="button" class="ibe" id="heroIbe" aria-label="ibé, attrapez-la"></button>
-      <div class="msgx" id="gmsg" role="status">Un jeu de 15 secondes, fait maison. Imaginez-le à vos couleurs.</div>
+      <div class="hud"><span>Votre QG IA</span><span class="fk">Exemple fictif</span></div>
+      <div class="qg" id="qg"></div>
+      <div class="msgx" id="qmsg" role="status"><b>Cliquez sur un agent</b><br>pour voir ce qu'il fait pour vous.</div>
     </div>
   </div>
 </header>
 
-<div class="rib" aria-label="Ce qu'on fabrique"><div class="trk"><div class="grp"><span>Jeux pour les réseaux</span><span>Cartes interactives</span><span>Agents IA</span><span>Automatisations</span><span>Calendriers éditoriaux</span><span>Stratégie sur 12 mois</span><span>Formations IA</span></div><div class="grp" aria-hidden="true"><span>Jeux pour les réseaux</span><span>Cartes interactives</span><span>Agents IA</span><span>Automatisations</span><span>Calendriers éditoriaux</span><span>Stratégie sur 12 mois</span><span>Formations IA</span></div></div></div>
+<div class="rib" aria-label="Ce qu'on fabrique"><div class="trk"><div class="grp"><span>QG d'agents IA</span><span>Cartes interactives</span><span>Veille automatique</span><span>Automatisations</span><span>Calendriers éditoriaux</span><span>Stratégie sur 12 mois</span><span>Formations IA</span></div><div class="grp" aria-hidden="true"><span>QG d'agents IA</span><span>Cartes interactives</span><span>Veille automatique</span><span>Automatisations</span><span>Calendriers éditoriaux</span><span>Stratégie sur 12 mois</span><span>Formations IA</span></div></div></div>
 
 <section class="band" id="services">
   <div class="in">
@@ -510,12 +516,14 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
 <section class="band labo" id="labo">
   <div class="in">
     <h2>Le Labo</h2>
-    <p class="lead">Ce qu'on fabrique, à essayer ici. Trois démos fictives, à imaginer à vos couleurs.</p>
+    <p class="lead">Le QG en haut de page, et trois autres choses qu'on fabrique. Démos fictives, à imaginer à vos couleurs.</p>
     <div class="demos">
-      <article class="demo" id="quiz">
-        <h3>Un quiz pour vos stories</h3>
-        <div id="qz"></div>
-        <p class="fk">Exemple fictif : le salon Maison Ondine.</p>
+      <article class="demo">
+        <h3>Un calendrier qui se remplit</h3>
+        <div class="v-cal2" id="cal2"></div>
+        <p class="cal-l" id="call" role="status">Un mois de posts, idées et légendes comprises.</p>
+        <button type="button" class="btn main" id="calb">Remplir le mois</button>
+        <p class="fk">Exemple fictif.</p>
       </article>
       <article class="demo">
         <h3>Une carte qu'on explore</h3>
@@ -625,13 +633,12 @@ const M=[['Marque de cosmétiques','Proposition de collab','Collab','f'],['Abonn
 const ib=document.getElementById('inbox');ib.innerHTML=M.map(m=>`<div class="msg"><div><b>${m[0]}</b><small>${m[1]}</small></div><span class="tag ${m[3]}">${m[2]}</span></div>`).join('');
 const tri=document.getElementById('tri');
 tri.addEventListener('click',()=>{const t=[...ib.querySelectorAll('.tag')];const on=t[0].classList.contains('in');t.forEach((x,i)=>setTimeout(()=>x.classList.toggle('in',!on),on?0:i*350));tri.textContent=on?'Trier mes messages':'Recommencer'});
-// quiz
-const QZ=[['Vos cheveux, ce matin ?',['Secs','Frisés','Fatigués']],['Votre temps devant le miroir ?',['5 minutes','Un vrai rituel']]];
-const RZ={'Secs':'Le soin Nuage','Frisés':'Le soin Boucles','Fatigués':'Le soin Éclat'};
-const qz=document.getElementById('qz');let ans=[];
-const drawQ=()=>{if(ans.length<QZ.length){const q=QZ[ans.length];qz.innerHTML=`<p class="qz-q">${q[0]}</p><div class="opts">${q[1].map(o=>`<button type="button">${o}</button>`).join('')}</div>`}else{qz.innerHTML=`<div class="qz-r" role="status"><b>${RZ[ans[0]]}</b>${ans[1]==='5 minutes'?'En 30 minutes chrono, sans rendez-vous long.':'Avec massage et rituel complet, 1 h.'}</div><button type="button" class="again">Refaire le quiz</button>`}};
-qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('again'))ans=[];else ans.push(b.textContent);drawQ()});
-drawQ();
+// calendrier
+const cal2=document.getElementById('cal2'),calb=document.getElementById('calb'),call=document.getElementById('call');
+const CC={2:'var(--f)',4:'var(--s)',6:'var(--o)',9:'var(--f)',11:'var(--p)',13:'var(--s)',16:'var(--f)',18:'var(--o)',20:'var(--s)',23:'var(--f)',25:'var(--p)',27:'var(--o)'};
+cal2.innerHTML=['L','M','M','J','V','S','D'].map(x=>`<small>${x}</small>`).join('')+Array.from({length:28},(_,i)=>`<span data-d="${i+1}"></span>`).join('');
+calb.addEventListener('click',()=>{const c=[...cal2.querySelectorAll('span')],full=c.some(x=>x.style.background);if(full){c.forEach(x=>{x.style.background='';x.classList.remove('on')});calb.textContent='Remplir le mois';call.textContent='Un mois de posts, idées et légendes comprises.';return}
+Object.keys(CC).forEach((d,i)=>setTimeout(()=>{const x=c[d-1];x.style.background=CC[d];x.classList.add('on');setTimeout(()=>x.classList.remove('on'),300)},RM?0:i*120));calb.textContent='Vider';setTimeout(()=>call.textContent='12 publications prêtes, à valider.',RM?0:1500)});
 // carte
 const PN=[[22,62,'Chez Lino','Pâtes fraîches, ouvert le dimanche.'],[48,40,'Le Petit Comptoir','Brunch du samedi, terrasse au soleil.'],[70,30,'Atelier Sucre','Pâtisseries sans gluten.'],[82,74,'La Cave d\'Inès','Dégustation le jeudi soir.']];
 const map=document.getElementById('map'),mapi=document.getElementById('mapi');
@@ -640,15 +647,15 @@ map.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b)return;m
 
 
 const V={
-  labo:`<div class="v-game"><div class="s"></div><span class="sc">Score : 12</span><div class="b">${mk('#FFC72C','#3A0D2B','#fff')}</div></div>`,
+  labo:`<div class="v-qg">${[['Veille','#FF6A13'],['Rédaction','#E8175D'],['DM','#FFC72C'],['Planning','#3A0D2B'],['Bilan','#FF6A13'],['Vous','#E8175D']].map(a=>`<div><b>${a[0]}</b>${mk(a[1],a[1]==='#3A0D2B'?'#FFC72C':'#3A0D2B','#fff')}</div>`).join('')}</div>`,
   auto:`<div class="v-flow"><div class="node"><i style="background:var(--f)">1</i>Un message arrive en DM</div><div class="arr"></div><div class="node"><i style="background:var(--o)">2</i>L'agent le trie et prépare une réponse</div><div class="arr"></div><div class="node"><i style="background:var(--p)">3</i>Vous validez, c'est envoyé</div></div>`,
   cap:`<div class="v-year"><div class="q"><i>T1</i><span>Les fondations</span></div><div class="q"><i>T2</i><span>La machine à contenus</span></div><div class="q"><i>T3</i><span>L'accélération</span></div><div class="q"><i>T4</i><span>Le bilan et la suite</span></div></div>`
 };
 const S=[
-  {id:'labo',i:'labo',t:'Le Labo',d:'Des créations IA qui font parler de votre marque.',p:['Jeux','Cartes','Mini-outils'],cap:'<b>Un jeu, un quiz ou une carte</b> à vos couleurs, à partager en story ou à poser sur votre site.',k:'LABO',
-   intro:'Un quiz que vos abonnés partagent, une carte de vos adresses, un petit outil sur votre site : on fabrique des expériences qui donnent envie de revenir vers vous.',
+  {id:'labo',i:'labo',t:'Le Labo',d:'Votre QG d\'agents IA et des outils sur mesure.',p:['QG IA','Cartes','Calendriers'],cap:'<b>Une carte où vos agents travaillent</b> : veille, rédaction, DM, planning. Vous suivez tout d\'un coup d\'œil.',k:'LABO',
+   intro:'On construit votre QG : une carte où chaque agent IA a sa pièce et son travail. La veille, la rédaction, les DM, le planning et le bilan, réunis au même endroit, à vos couleurs.',
    who:['Créateurs','Salons','Restaurants','Boutiques','Indépendants'],
-   inc:[['Jeux et quiz','Pour vos stories, votre site ou un événement.'],['Cartes interactives','Vos adresses, un parcours, vos points de vente.'],['Mini-outils','Simulateur, configurateur, « quel produit est fait pour vous ? ».'],['Visuels générés à votre charte','Carrousels et stories produits en série, retouchés à la main.']],
+   inc:[['Votre QG d\'agents IA','Une carte cliquable : chaque agent a sa pièce, son statut et ses résultats.'],['Les agents qui vont avec','Veille de votre secteur, idées et légendes, tri des DM, planning, bilan du mois.'],['Calendrier éditorial connecté','Vos posts du mois, prêts à valider et à programmer.'],['Cartes et mini-outils','Vos adresses, un parcours, un simulateur sur votre site.']],
    good:'Chaque création est testée avant livraison et vous appartient. Les démos de ce site sont fictives.'},
   {id:'auto',i:'auto',t:'Les Automates',d:'Les tâches répétitives tournent sans vous.',p:['Agents DM','Devis','Calendrier'],cap:'<b>Vos DM triés, vos demandes rangées</b>, vos relances envoyées au bon moment.',k:'AUTO',
    intro:'Répondre aux mêmes questions, recopier des demandes, relancer à la main : on installe des automatisations et des agents IA qui le font pour vous. Vous gardez la décision finale.',
@@ -706,15 +713,13 @@ const MO=['wink','pense','question','joie'];
 const stepsHTML=()=>T.map((x,i)=>`<div class="step"><div class="n">${mk('#E8175D','#3A0D2B','#FF6A13').replace('data-m="joie"',`data-m="${MO[i]}"`)}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
 document.getElementById('steps').innerHTML=stepsHTML();
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.getElementById('heroIbe').innerHTML=mk('#FFC72C','#3A0D2B','#fff');
-// mini-jeu : attraper ibé
-{const st=document.getElementById('game'),be=document.getElementById('heroIbe'),go=document.getElementById('ggo'),sc=document.getElementById('gsc'),gm=document.getElementById('gmsg');
-let on=false,pts=0,tm=0,mv=0,end=0;
-const move=()=>{be.style.left=(6+Math.random()*68)+'%';be.style.top=(18+Math.random()*52)+'%'};
-const tick=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));sc.textContent=`${pts} point${pts>1?'s':''}, ${r} s`;if(r<=0)stop()};
-const stop=()=>{on=false;clearInterval(tm);clearInterval(mv);be.classList.remove('play');be.removeAttribute('style');go.textContent='Rejouer';go.hidden=false;sc.textContent=`${pts} point${pts>1?'s':''}`;gm.textContent=pts>=10?'Bravo ! Ce jeu, on peut le faire à vos couleurs.':'Pas facile ! Ce jeu, on peut le faire à vos couleurs.'};
-go.addEventListener('click',()=>{on=true;pts=0;end=Date.now()+15000;go.hidden=true;gm.textContent='';be.classList.add('play');move();tick();tm=setInterval(tick,250);mv=setInterval(move,RM?1400:900)});
-be.addEventListener('click',()=>{if(!on)return;pts++;const r=be.getBoundingClientRect(),g=st.getBoundingClientRect();st.insertAdjacentHTML('beforeend',`<span class="pop" style="left:${r.left-g.left+r.width/2}px;top:${r.top-g.top}px">+1</span>`);const p=st.lastElementChild;setTimeout(()=>p.remove(),700);move();tick()});}
+// QG d'agents IA
+{const QA=[['Veille','Vigie','#FF6A13','Ce matin, j\'ai lu votre secteur. 3 idées de posts vous attendent.'],['Rédaction','Plume','#E8175D','Les légendes de la semaine sont prêtes, dans votre ton.'],['DM','Écho','#FFC72C','12 messages triés. 2 collabs à valider.'],['Planning','Tempo','#3A0D2B','Jeudi 18 h 30 : carrousel programmé.'],['Bilan','Compas','#FF6A13','Le rapport du mois est prêt : ce qui marche, ce qu\'on ajuste.'],['Votre bureau','Vous','#E8175D','Rien ne part sans votre accord. Vous validez, ils exécutent.']];
+const qg=document.getElementById('qg'),qm=document.getElementById('qmsg');
+qg.innerHTML=QA.map((a,i)=>`<div class="room${i===5?' me':''}"><span class="rl">${a[0]}</span><button type="button" class="ag" data-i="${i}" aria-label="${a[1]}, agent ${a[0]}">${i<5?'<i class="st"></i>':''}${mk(a[2],a[2]==='#3A0D2B'?'#FFC72C':'#3A0D2B',a[2]==='#E8175D'?'#FF6A13':'#E8175D')}</button><span class="desk"></span></div>`).join('');
+let qt;const show=(i,auto)=>{qg.querySelectorAll('.qbub').forEach(b=>b.remove());qg.querySelectorAll('.ag').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));const a=QA[i],b=qg.querySelector(`.ag[data-i="${i}"]`);b.insertAdjacentHTML('beforebegin',`<span class="qbub">${a[1]}</span>`);qm.innerHTML=`<b>${i===5?'Vous':a[1]+', agent '+(a[0]==='DM'?'DM':a[0].toLowerCase())}</b><br>${a[3]}`;const sv=b.querySelector('svg');if(sv&&!auto){mood(sv,'wink');setTimeout(()=>mood(sv,'joie'),900)}};
+let user=false;qg.addEventListener('click',e=>{const b=e.target.closest('.ag');if(!b)return;user=true;clearInterval(qt);show(+b.dataset.i)});
+let k=0;if(!RM)qt=setInterval(()=>{if(user||document.hidden)return;show(k%5,true);k++},3200);}
 const gb=document.getElementById('gb');gb.innerHTML=mk('#E8175D','#3A0D2B','#FF6A13');
 const mood=(svg,m)=>svg&&svg.setAttribute('data-m',m);
 const allEyes=()=>document.querySelectorAll('.ib-svg,.dot');
@@ -725,7 +730,7 @@ if(!RM)setTimeout(blink,1800);
 let raf=0;window.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;allEyes().forEach(s=>{const r=s.getBoundingClientRect();if(!r.width)return;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=s.classList.contains('dot')?1.2:3.5;s.querySelectorAll('.pu').forEach(p=>p.setAttribute('transform',`translate(${(dx/d*k).toFixed(2)} ${(dy/d*k).toFixed(2)})`))})})},{passive:true});
 // clin d'œil et saut
 const wink=(w,svg)=>{mood(svg,'wink');w.classList.remove('jp');void w.offsetWidth;w.classList.add('jp');setTimeout(()=>{mood(svg,'joie');w.classList.remove('jp')},900)};
-const hi=document.getElementById('heroIbe');hi.addEventListener('pointerenter',()=>{if(!hi.classList.contains('play'))wink(hi,hi.firstChild)});
+
 // le guide
 const guide=document.getElementById('guide'),bub=document.getElementById('bub'),gs=gb.firstChild;
 const SAY={services:[matchMedia('(hover:none)').matches?'Touchez les cartes, elles se retournent !':'Survolez les cartes, elles se retournent !','wink'],labo:['Tout est cliquable ici !','joie'],methode:['4 étapes, c\'est tout.','joie'],contact:['On se met en mouvement ?','surprise'],detail:['Une question ? Écrivez-nous !','joie']};
