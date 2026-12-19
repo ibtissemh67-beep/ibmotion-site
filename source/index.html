@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Site vitrine ibMotion</title>
-<meta name="claude:search" content="Site vitrine d'IBMOTION : le Pack Collabs aide les créateurs de contenu et les petites équipes à suivre leurs propositions de marques, livrables et factures dans leurs propres outils, en 2 h de visio. Démo fictive d'un tableau de suivi, coordination d'événements sur devis, méthode, contact. Fond blanc, prune, fuchsia, mascotte ronde.">
+<meta name="claude:search" content="Site vitrine d'IBMOTION : le QG Créateur aide les créatrices et créateurs de contenu à ranger et suivre leur activité (marques, contenus, paiements, vue de la semaine) dans leurs propres outils. Démo fictive, coordination d'événements sur devis, méthode, contact. Fond blanc, prune, fuchsia, mascotte ronde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@1,600;1,800&family=Unbounded:wght@500;700;800&display=swap">
 <style>
@@ -68,7 +68,6 @@ nav ul a:hover{color:var(--fd)}
 .st,.nx{font-size:15px;line-height:1.3}
 .st{font-weight:700}
 .nx{color:var(--pc)}
-.nx::before{content:"Ensuite : ";font-weight:700;color:var(--p)}
 .peek{position:absolute;width:64px;right:-14px;top:-30px;cursor:pointer}
 .hero .board{max-width:520px;width:100%;justify-self:end}
 @media(max-width:860px){.hero .board{justify-self:stretch;max-width:none}}
@@ -77,19 +76,19 @@ nav ul a:hover{color:var(--fd)}
 /* démo */
 .demo{border-top:1px solid var(--line)}
 .demo .lead{margin:18px 0 0}
-.logic{list-style:none;margin:32px 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.logic{list-style:none;margin:32px 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pdesc{margin:-6px 6px 14px;color:var(--pc);font-size:15px}
+.panel[hidden]{display:none}
 .logic button{-webkit-tap-highlight-color:transparent;width:100%;height:100%;min-height:64px;text-align:left;font:700 16px/1.3 var(--u);letter-spacing:-.02em;color:var(--p);background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:center}
 .logic button .ibs{flex:none;width:36px}
 .logic button[aria-pressed=true]{border-color:var(--fd);background:var(--rl)}
 .logic button:hover{border-color:var(--fd)}
-#logic-say{min-height:3em;margin:0 0 18px;max-width:70ch}
 .tbl{display:grid;gap:8px}
 .tr{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--pl)}
 .tr.th{background:none;padding-top:0;padding-bottom:0;font-size:13px;font-weight:700;color:var(--pc);text-transform:uppercase;letter-spacing:.04em}
 .tr .c{border-radius:10px;padding:4px 8px;margin:-4px -8px;transition:background .2s,box-shadow .2s}
 .tr .c b{font:700 15px var(--u)}
 .tr .lab{display:none}
-.tbl[data-on=st] .c.st,.tbl[data-on=nx] .c.nx2,.tbl[data-on=wh] .c.wh{background:#fff;box-shadow:inset 0 0 0 2px var(--fd)}
 .tr.ex{position:relative}
 .ex-note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:24px;padding:20px 22px;border-radius:20px;background:var(--rl)}
 .ex-note .ibs{width:56px}
@@ -97,8 +96,9 @@ nav ul a:hover{color:var(--fd)}
 .ex-note b{color:var(--p)}
 .reel{margin:32px 0 0;max-width:360px}
 .reel video{width:100%;border-radius:20px;display:block}
+@media(max-width:900px){.logic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.logic{grid-template-columns:minmax(0,1fr)}.logic button{min-height:56px}}
 @media(max-width:760px){
-  .logic{grid-template-columns:minmax(0,1fr)}
   .tr.th{display:none}
   .tr{grid-template-columns:minmax(0,1fr);gap:8px}
   .tr .lab{display:block;font-size:12px;font-weight:700;color:var(--pc);text-transform:uppercase;letter-spacing:.04em}
@@ -342,7 +342,7 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
   <div class="in">
     <a class="logo" href="#top" aria-label="ibmotion, accueil"><span class="ib">ıb<svg class="dot" viewBox="0 0 44 30" aria-hidden="true"><circle cx="8" cy="27" r="2" fill="currentColor" opacity=".4"/><circle cx="15" cy="22" r="3.2" fill="currentColor" opacity=".7"/><circle cx="30" cy="12" r="11" fill="currentColor"/><g class="eye"><ellipse cx="26.3" cy="12" rx="2.8" ry="3.7" fill="#fff"/><circle class="pu" cx="26.8" cy="13.5" r="1.6" fill="#3A0D2B"/></g><g class="eye"><ellipse cx="33.7" cy="12" rx="2.8" ry="3.7" fill="#fff"/><circle class="pu" cx="34.2" cy="13.5" r="1.6" fill="#3A0D2B"/></g></svg></span><span class="mo">motion</span></a>
     <ul>
-      <li><a href="#pack-collabs">Pack Collabs</a></li>
+      <li><a href="#qg-createur">QG Créateur</a></li>
       <li><a href="#evenements">Événements</a></li>
       <li><a href="#methode">Méthode</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -351,7 +351,7 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
     <button id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
   </div>
   <div id="mm" hidden>
-    <a href="#pack-collabs">Pack Collabs</a>
+    <a href="#qg-createur">QG Créateur</a>
     <a href="#evenements">Événements</a>
     <a href="#methode">Méthode</a>
     <a href="#contact">Contact</a>
@@ -362,19 +362,19 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
 <header class="band hero" id="top">
   <div class="in">
     <div>
-      <h1>Tes collabs au clair, du premier mail au <span class="k">paiement</span>.</h1>
-      <p class="lead">IBMOTION t'aide à suivre tes propositions de marques, tes livrables et tes factures au même endroit. En visio, on met en place un suivi adapté à tes outils, puis tu apprends à l'utiliser seule.</p>
+      <h1>Ton activité de créatrice au clair, <span class="k">chaque semaine</span>.</h1>
+      <p class="lead">IBMOTION t'aide à ranger, trier et clarifier ton activité. On met en place ton suivi avec toi, dans tes outils, pour que tu saches quoi traiter chaque semaine et que tu gardes la main.</p>
       <div class="cta">
         <a class="btn main" href="#demo">Voir la démo</a>
         <a class="lk" href="#evenements">Je prépare un événement</a>
       </div>
     </div>
     <figure class="board" aria-labelledby="mini-t">
-      <div class="b-top"><b id="mini-t">Mes collabs</b><span class="fict">Démo fictive</span></div>
+      <div class="b-top"><b id="mini-t">Cette semaine</b><span class="fict">Démo fictive</span></div>
       <ul class="rows">
-        <li><b>Marque A</b><span class="st">Budget à demander</span><span class="nx">Envoyer un brouillon</span></li>
-        <li><b>Marque B</b><span class="st">Vidéo à livrer vendredi</span><span class="nx">Vérifier la validation</span></li>
-        <li><b>Marque C</b><span class="st">Facture envoyée</span><span class="nx">Relancer mardi</span></li>
+        <li><b>Mardi</b><span class="st">Marques</span><span class="nx">Relancer la Marque A pour le budget</span></li>
+        <li><b>Jeudi</b><span class="st">Paiements</span><span class="nx">Relancer la facture de la Marque C</span></li>
+        <li><b>Vendredi</b><span class="st">Contenus</span><span class="nx">Livrer la vidéo de la Marque B</span></li>
       </ul>
       <div class="peek" id="heroIbe" aria-hidden="true"></div>
     </figure>
@@ -383,62 +383,91 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
 
 <section class="band demo" id="demo" aria-labelledby="demo-t">
   <div class="in">
-    <h2 id="demo-t">Chaque collab a sa <span class="k">prochaine action</span></h2>
-    <p class="lead">Une ligne par marque, dans un tableau que tu as déjà. Choisis une étape pour voir la colonne qui t'aide.</p>
+    <h2 id="demo-t">Trois espaces, une <span class="k">vue de la semaine</span></h2>
+    <p class="lead">Les marques, les contenus et les paiements ont chacun leur espace. La vue « Cette semaine » rassemble les prochaines actions des trois. Choisis un espace pour le voir.</p>
     <ul class="logic" id="logic">
-      <li><button type="button" data-col="st" aria-pressed="true" aria-controls="tbl"><span class="ibs" data-m="surprise"></span>Une proposition arrive</button></li>
-      <li><button type="button" data-col="nx" aria-pressed="false" aria-controls="tbl"><span class="ibs" data-m="pense"></span>Je sais quoi faire ensuite</button></li>
-      <li><button type="button" data-col="wh" aria-pressed="false" aria-controls="tbl"><span class="ibs" data-m="wink"></span>Je vois quand relancer</button></li>
+      <li><button type="button" data-tab="semaine" aria-pressed="true" aria-controls="p-semaine"><span class="ibs" data-m="joie"></span>Cette semaine</button></li>
+      <li><button type="button" data-tab="marques" aria-pressed="false" aria-controls="p-marques"><span class="ibs" data-m="surprise"></span>Marques</button></li>
+      <li><button type="button" data-tab="contenus" aria-pressed="false" aria-controls="p-contenus"><span class="ibs" data-m="pense"></span>Contenus</button></li>
+      <li><button type="button" data-tab="paiements" aria-pressed="false" aria-controls="p-paiements"><span class="ibs" data-m="wink"></span>Paiements</button></li>
     </ul>
-    <p id="logic-say" role="status">Tu notes la marque et ce que tu sais déjà : le contenu demandé, la date, le budget s'il est donné.</p>
     <div class="board">
-      <div class="b-top"><b>Suivi Collabs</b><span class="fict">Démo fictive</span></div>
-      <div class="tbl" id="tbl" data-on="st" role="table" aria-label="Exemple de tableau de suivi, démo fictive">
-        <div class="tr th" role="row"><span role="columnheader">Marque</span><span role="columnheader">Où on en est</span><span role="columnheader">Prochaine action</span><span role="columnheader">Relance</span></div>
-        <div class="tr ex" role="row"><span class="c" role="cell"><span class="lab">Marque</span><b>Marque A</b></span><span class="c st" role="cell"><span class="lab">Où on en est</span>Budget à demander</span><span class="c nx2" role="cell"><span class="lab">Prochaine action</span>Envoyer un brouillon</span><span class="c wh" role="cell"><span class="lab">Relance</span>Jeudi, sans réponse</span></div>
-        <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Marque</span><b>Marque B</b></span><span class="c st" role="cell"><span class="lab">Où on en est</span>Vidéo à livrer vendredi</span><span class="c nx2" role="cell"><span class="lab">Prochaine action</span>Vérifier la validation</span><span class="c wh" role="cell"><span class="lab">Relance</span>Lundi, après livraison</span></div>
-        <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Marque</span><b>Marque C</b></span><span class="c st" role="cell"><span class="lab">Où on en est</span>Facture envoyée</span><span class="c nx2" role="cell"><span class="lab">Prochaine action</span>Relancer mardi</span><span class="c wh" role="cell"><span class="lab">Relance</span>Mardi</span></div>
+      <div class="panel" id="p-semaine">
+        <div class="b-top"><b>Cette semaine</b><span class="fict">Démo fictive</span></div>
+        <p class="pdesc">Les prochaines actions des trois espaces, rangées par jour.</p>
+        <div class="tbl" role="table" aria-label="Cette semaine, démo fictive">
+          <div class="tr th" role="row"><span role="columnheader">Quand</span><span role="columnheader">Espace</span><span role="columnheader">Action</span><span role="columnheader">Qui décide</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Quand</span><b>Mardi</b></span><span class="c" role="cell"><span class="lab">Espace</span>Marques</span><span class="c" role="cell"><span class="lab">Action</span>Relancer la Marque A pour le budget</span><span class="c" role="cell"><span class="lab">Qui décide</span>Toi, à partir d'un brouillon</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Quand</span><b>Jeudi</b></span><span class="c" role="cell"><span class="lab">Espace</span>Paiements</span><span class="c" role="cell"><span class="lab">Action</span>Relancer la facture de la Marque C</span><span class="c" role="cell"><span class="lab">Qui décide</span>Toi, si elle n'est pas payée</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Quand</span><b>Vendredi</b></span><span class="c" role="cell"><span class="lab">Espace</span>Contenus</span><span class="c" role="cell"><span class="lab">Action</span>Livrer la vidéo de la Marque B</span><span class="c" role="cell"><span class="lab">Qui décide</span>Toi, après relecture</span></div>
+        </div>
+      </div>
+      <div class="panel" id="p-marques">
+        <div class="b-top"><b>Marques</b><span class="fict">Démo fictive</span></div>
+        <p class="pdesc">Les contacts, les demandes reçues par mail ou en DM, l'historique et la prochaine relance.</p>
+        <div class="tbl" role="table" aria-label="Espace Marques, démo fictive">
+          <div class="tr th" role="row"><span role="columnheader">Contact</span><span role="columnheader">Demande reçue</span><span role="columnheader">Historique</span><span role="columnheader">Prochaine relance</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Contact</span><b>Marque A</b></span><span class="c" role="cell"><span class="lab">Demande reçue</span>Par mail, budget à demander</span><span class="c" role="cell"><span class="lab">Historique</span>Premier échange</span><span class="c" role="cell"><span class="lab">Prochaine relance</span>Mardi</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Contact</span><b>Marque B</b></span><span class="c" role="cell"><span class="lab">Demande reçue</span>En DM, une vidéo</span><span class="c" role="cell"><span class="lab">Historique</span>Brief validé</span><span class="c" role="cell"><span class="lab">Prochaine relance</span>Aucune pour l'instant</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Contact</span><b>Marque C</b></span><span class="c" role="cell"><span class="lab">Demande reçue</span>Par mail, une story</span><span class="c" role="cell"><span class="lab">Historique</span>Story publiée</span><span class="c" role="cell"><span class="lab">Prochaine relance</span>Voir Paiements</span></div>
+        </div>
+      </div>
+      <div class="panel" id="p-contenus">
+        <div class="b-top"><b>Contenus</b><span class="fict">Démo fictive</span></div>
+        <p class="pdesc">Les briefs, les échéances et le statut de chaque contenu, du brouillon à la publication.</p>
+        <div class="tbl" role="table" aria-label="Espace Contenus, démo fictive">
+          <div class="tr th" role="row"><span role="columnheader">Contenu</span><span role="columnheader">Brief</span><span role="columnheader">Échéance</span><span role="columnheader">Statut</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Contenu</span><b>Vidéo Marque B</b></span><span class="c" role="cell"><span class="lab">Brief</span>Reçu et validé</span><span class="c" role="cell"><span class="lab">Échéance</span>Vendredi</span><span class="c" role="cell"><span class="lab">Statut</span>En validation</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Contenu</span><b>Contenu Marque A</b></span><span class="c" role="cell"><span class="lab">Brief</span>À recevoir</span><span class="c" role="cell"><span class="lab">Échéance</span>À fixer</span><span class="c" role="cell"><span class="lab">Statut</span>Pas commencé</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Contenu</span><b>Story Marque C</b></span><span class="c" role="cell"><span class="lab">Brief</span>Reçu</span><span class="c" role="cell"><span class="lab">Échéance</span>Passée</span><span class="c" role="cell"><span class="lab">Statut</span>Publiée</span></div>
+        </div>
+      </div>
+      <div class="panel" id="p-paiements">
+        <div class="b-top"><b>Paiements</b><span class="fict">Démo fictive</span></div>
+        <p class="pdesc">Les devis, les factures, les montants, les délais convenus et les relances.</p>
+        <div class="tbl" role="table" aria-label="Espace Paiements, démo fictive">
+          <div class="tr th" role="row"><span role="columnheader">Marque</span><span role="columnheader">Montant</span><span role="columnheader">Délai convenu</span><span role="columnheader">Statut</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Marque</span><b>Marque A</b></span><span class="c" role="cell"><span class="lab">Montant</span>À demander</span><span class="c" role="cell"><span class="lab">Délai convenu</span>À fixer</span><span class="c" role="cell"><span class="lab">Statut</span>Devis à préparer</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Marque</span><b>Marque B</b></span><span class="c" role="cell"><span class="lab">Montant</span>Selon le devis accepté</span><span class="c" role="cell"><span class="lab">Délai convenu</span>Noté au devis</span><span class="c" role="cell"><span class="lab">Statut</span>À facturer après livraison</span></div>
+          <div class="tr" role="row"><span class="c" role="cell"><span class="lab">Marque</span><b>Marque C</b></span><span class="c" role="cell"><span class="lab">Montant</span>Selon le devis accepté</span><span class="c" role="cell"><span class="lab">Délai convenu</span>Noté au devis</span><span class="c" role="cell"><span class="lab">Statut</span>Envoyée, à relancer jeudi</span></div>
+        </div>
       </div>
     </div>
     <div class="ex-note">
       <span class="ibs" data-m="question" aria-hidden="true"></span>
-      <p><b>Exemple : la Marque A n'a pas donné de budget.</b> On note « à demander ». Aucun montant n'est inventé et aucun message n'est envoyé automatiquement : tu relis le brouillon de réponse et c'est toi qui l'envoies.</p>
+      <p><b>Exemple : la Marque A n'a pas donné de budget.</b> On note « à demander ». Aucun montant n'est inventé et aucun message n'est envoyé automatiquement : tu relis le brouillon de relance et c'est toi qui l'envoies.</p>
     </div>
-    <!-- Emplacement du Reel de démo. Pour l'activer : déposer la vidéo dans site/ (ex. reel-collabs.mp4),
-         mettre <video src="reel-collabs.mp4" controls playsinline preload="none"></video> dans la figure
+    <!-- Emplacement du Reel de démo. Pour l'activer : déposer la vidéo dans site/ (ex. reel-qg.mp4),
+         mettre <video src="reel-qg.mp4" controls playsinline preload="none"></video> dans la figure
          ci-dessous et retirer l'attribut hidden. La CSP autorise déjà les fichiers du site lui-même. -->
     <figure class="reel" id="reel" hidden></figure>
   </div>
 </section>
 
-<section class="band pack" id="pack-collabs" aria-labelledby="pack-t">
+<section class="band pack" id="qg-createur" aria-labelledby="pack-t">
   <div class="in">
-    <h2 id="pack-t">Pack Collabs : 2 h en visio pour mettre en place ton suivi</h2>
-    <p class="lead">On travaille ensemble sur ton écran, dans tes outils. À la fin, ton suivi tourne avec tes vraies collabs et tu sais t'en servir.</p>
+    <h2 id="pack-t">Le QG Créateur : ton suivi, installé avec toi</h2>
+    <p class="lead">Pour les créatrices et créateurs de contenu qui travaillent déjà avec des marques et gèrent encore une partie du suivi eux-mêmes. Tu as un agent&nbsp;? Le QG peut s'organiser avec lui, pas à sa place.</p>
     <ul class="times">
-      <li><b>20 min</b><p>Comprendre comment tu travailles et te montrer les usages de l'IA utiles à ton niveau.</p></li>
-      <li><b>50 min</b><p>Mettre en place le suivi dans tes propres outils : marques, budgets, dates, statuts, prochaines actions, relances et modèles de réponse.</p></li>
-      <li><b>50 min</b><p>Traiter ensemble des exemples, puis te laisser traiter un cas seule avant de terminer.</p></li>
+      <li><b>Trier</b><p>On part de ce que tu as déjà : mails, DM, notes, tableaux. On garde ce qui sert et on range le reste.</p></li>
+      <li><b>Installer</b><p>On met en place les espaces Marques, Contenus et Paiements dans tes outils, adaptés à ta façon de travailler.</p></li>
+      <li><b>Tester</b><p>On fait tourner ta semaine en cours ensemble, puis tu prends la main sur un cas seule, avec moi à côté.</p></li>
     </ul>
     <div class="keep">
       <div>
-        <h3>Ce que tu gardes</h3>
-        <ul class="ok">
-          <li>Ton tableau de suivi</li>
-          <li>Tes modèles de réponse</li>
-          <li>Une fiche d'utilisation</li>
-          <li>7 jours pour poser tes questions par message sur le suivi installé, avec réponse sous 2 jours ouvrés</li>
-        </ul>
+        <h3>Ce qui fait la différence</h3>
+        <p>Le soin et l'accompagnement, pas le nombre de fonctionnalités. Le QG reste léger : tu sais chaque semaine quoi traiter, et tu gardes la main sur tout ce qui part.</p>
+        <p>Aucun nouvel abonnement, aucun outil imposé.</p>
       </div>
       <div>
         <h3>Et les factures&nbsp;?</h3>
-        <p>Le suivi indique où en est chaque facture :</p>
+        <p>L'espace Paiements indique où en est chaque facture :</p>
         <div class="statuts"><span>À facturer</span><span>Envoyée</span><span>Payée</span><span>À relancer</span></div>
-        <p>Ce n'est pas de la comptabilité : tu crées et tu relances tes factures toi-même, avec tes outils habituels. Aucun nouvel abonnement, aucun outil imposé.</p>
+        <p>Ce n'est pas de la comptabilité : tu crées et tu relances tes factures toi-même, avec tes outils habituels. La veille, le suivi des commentaires et les statistiques ne font pas partie du QG.</p>
       </div>
     </div>
     <div class="cta">
-      <a class="btn main" href="#contact" data-besoin="collabs">Parlons de tes collabs</a>
+      <a class="btn main" href="#contact" data-besoin="qg">Parlons de ton QG</a>
       <span>Ou envoie <b>COLLAB</b> en message privé sur <a href="https://www.instagram.com/ibmotion_/" target="_blank" rel="noopener">Instagram</a>.</span>
     </div>
   </div>
@@ -475,8 +504,8 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
   <div class="in">
     <div>
       <h2 id="co-t">Parlons de ton suivi</h2>
-      <p class="lead">Dis-moi en quelques mots comment tu gères tes collabs ou ton événement aujourd'hui, et ce qui se perd. Je te réponds sous 24 h.</p>
-      <div class="dm">Pour le Pack Collabs, envoie sur Instagram<b>COLLAB</b>en message privé.<br><a class="ig" href="https://www.instagram.com/ibmotion_/" target="_blank" rel="noopener">Ouvrir @ibmotion_ sur Instagram</a></div>
+      <p class="lead">Dis-moi en quelques mots comment tu gères ton activité ou ton événement aujourd'hui, et ce qui se perd. Je te réponds sous 24 h.</p>
+      <div class="dm">Pour le QG Créateur, envoie sur Instagram<b>COLLAB</b>en message privé.<br><a class="ig" href="https://www.instagram.com/ibmotion_/" target="_blank" rel="noopener">Ouvrir @ibmotion_ sur Instagram</a></div>
       <a class="li" href="https://www.linkedin.com/in/ibtissem-hadjadji-74a266239/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg><span>Ou écris-moi sur <b>LinkedIn</b></span></a>
       <p class="mail">Par e-mail : <a href="mailto:contact@ibmotion.fr">contact@ibmotion.fr</a></p>
     </div>
@@ -487,11 +516,11 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
       <label for="qui">Tu es<select id="qui" name="profil" required><option value="">Choisis</option><option>Créatrice ou créateur de contenu</option><option>Petite équipe ou association</option><option>Indépendante ou indépendant</option><option>Autre</option></select></label>
       <div class="row">
         <label for="nom">Ton nom<input id="nom" name="nom" autocomplete="name" required></label>
-        <label for="act">Ton activité<input id="act" name="activite" placeholder="Créatrice beauté, lancement, atelier…"></label>
+        <label for="act">Ton activité<input id="act" name="activite" placeholder="Créatrice beauté, food, lancement…"></label>
       </div>
       <label for="mail">Ton e-mail<input id="mail" name="email" type="email" autocomplete="email" required></label>
       <fieldset><legend>Ta demande concerne</legend><div class="chips" id="chips">
-        <label for="c0"><input type="checkbox" id="c0" data-k="collabs" value="Pack Collabs">Pack Collabs</label>
+        <label for="c0"><input type="checkbox" id="c0" data-k="qg" value="QG Créateur">QG Créateur</label>
         <label for="c1"><input type="checkbox" id="c1" data-k="evenement" value="Coordination d'un événement">Coordination d'un événement</label>
         <label for="c2"><input type="checkbox" id="c2" data-k="autre" value="Autre demande">Autre demande</label>
       </div></fieldset>
@@ -538,7 +567,7 @@ footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 28px;border-to
 <footer>
   <div class="in">
     <a class="logo" href="#top" aria-label="ibmotion"><span class="ib">ıb<svg class="dot" viewBox="0 0 44 30" aria-hidden="true"><circle cx="8" cy="27" r="2" fill="currentColor" opacity=".4"/><circle cx="15" cy="22" r="3.2" fill="currentColor" opacity=".7"/><circle cx="30" cy="12" r="11" fill="currentColor"/><g class="eye"><ellipse cx="26.3" cy="12" rx="2.8" ry="3.7" fill="#fff"/><circle class="pu" cx="26.8" cy="13.5" r="1.6" fill="#3A0D2B"/></g><g class="eye"><ellipse cx="33.7" cy="12" rx="2.8" ry="3.7" fill="#fff"/><circle class="pu" cx="34.2" cy="13.5" r="1.6" fill="#3A0D2B"/></g></svg></span><span class="mo">motion</span></a>
-    <span>Suivi des collabs et coordination d'événements</span>
+    <span>QG Créateur et coordination d'événements</span>
     <span><a href="https://www.instagram.com/ibmotion_/" target="_blank" rel="noopener">Instagram @ibmotion_</a> : envoie « COLLAB » en DM</span>
     <span><a href="https://www.linkedin.com/in/ibtissem-hadjadji-74a266239/" target="_blank" rel="noopener">LinkedIn</a></span>
     <span><a href="mailto:contact@ibmotion.fr">contact@ibmotion.fr</a></span>
@@ -620,14 +649,15 @@ const page=s=>`<section class="band hero2"><div class="in"><div><a class="backl"
 <section class="band"><div class="in cols"><div><h2>Ce qui est inclus</h2><ul class="inc">${s.inc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul></div><div><h2>Pour qui&nbsp;?</h2><div class="who">${s.who.map(x=>`<span>${x}</span>`).join('')}</div><div class="good"><h3>Bon à savoir</h3><p>${s.good}</p></div><div class="dm">Envoyez sur Instagram<b>${s.k}</b>en message privé, ou remplissez le formulaire de contact.<br><a class="ig" href="https://www.instagram.com/ibmotion_/" target="_blank" rel="noopener">Ouvrir @ibmotion_ sur Instagram</a></div></div></div></section>
 <section class="band method"><div class="in"><h2>Comment ça se passe</h2><div class="steps">${stepsHTML()}</div><p style="margin-top:32px"><a class="btn main" href="#contact" data-besoin="autre">Parlons de votre projet</a></p></div></section>`;
 // anciennes ancres redirigées vers les nouvelles sections
-const OLD={createurs:'pack-collabs',ia:'methode',pourquoi:'methode'};
+const OLD={'pack-collabs':'qg-createur',createurs:'qg-createur',ia:'methode',pourquoi:'methode'};
 const route=()=>{let h=location.hash.slice(1);if(OLD[h]){h=OLD[h];history.replaceState(null,'','#'+h)}const s=h.startsWith('service-')&&S.find(x=>'service-'+x.id===h);home.hidden=!!s;det.hidden=!s;if(s){det.innerHTML=page(s);document.title=s.t+' | ibmotion';window.scrollTo(0,0)}else{document.title='Site vitrine ibMotion';const el=h&&document.getElementById(h);if(el)el.scrollIntoView()}};
 window.addEventListener('hashchange',route);
 
-// démo : une étape met en avant la colonne correspondante
-const SAYS={st:'Tu notes la marque et ce que tu sais déjà : le contenu demandé, la date, le budget s\'il est donné.',nx:'Chaque ligne a une seule prochaine action : demander le budget, envoyer un brouillon, vérifier une validation.',wh:'La colonne Relance te dit quand revenir vers la marque. C\'est toi qui écris et qui envoies.'};
+// démo : un bouton par espace, la vue « Cette semaine » par défaut (tout reste visible sans JavaScript)
 const lb=[...document.querySelectorAll('#logic button')];
-lb.forEach(b=>b.addEventListener('click',()=>{lb.forEach(x=>x.setAttribute('aria-pressed',x===b));$('tbl').dataset.on=b.dataset.col;$('logic-say').textContent=SAYS[b.dataset.col]}));
+const show=t=>{lb.forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+t)};
+lb.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+show('semaine');
 
 const up=$('up');
 window.addEventListener('scroll',()=>up.classList.toggle('show',window.scrollY>500),{passive:true});
@@ -637,7 +667,7 @@ up.addEventListener('click',()=>window.scrollTo({top:0,behavior:RM?'auto':'smoot
 const pre=k=>{const box=document.querySelector(`#chips input[data-k="${k}"]`);if(box)box.checked=true};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-besoin]');if(a)pre(a.dataset.besoin)});
 // anciens liens Instagram : ?besoin=site|com|google|auto|ia|photo|marque|formation
-const MAP={collabs:'collabs',collab:'collabs',auto:'collabs',createurs:'collabs',evenement:'evenement',evenements:'evenement'};
+const MAP={qg:'qg',collabs:'qg',collab:'qg',auto:'qg',createurs:'qg',evenement:'evenement',evenements:'evenement'};
 const besoin=new URLSearchParams(location.search).get('besoin');
 if(besoin)pre(MAP[besoin]||'autre');
 
@@ -671,7 +701,7 @@ const wink=(w,svg)=>{mood(svg,'wink');if(!RM){w.classList.remove('jp');void w.of
 const hi=$('heroIbe');hi.addEventListener('pointerenter',()=>wink(hi,hi.firstChild));hi.addEventListener('click',()=>wink(hi,hi.firstChild));
 // le guide
 const guide=$('guide'),bub=$('bub'),gs=gb.firstChild;
-const SAY={demo:['Touche une étape pour voir la colonne.','wink'],'pack-collabs':['Deux heures, et ton suivi est en place.','joie'],evenements:['Un événement en vue ?','question'],methode:['Tu restes aux commandes.','pense'],contact:['On en parle ?','surprise'],services:['Le reste, c\'est sur demande.','joie'],detail:['Une question ? Écrivez-nous !','joie']};
+const SAY={demo:['Touche un espace pour le voir.','wink'],'qg-createur':['Tu sais quoi traiter cette semaine.','joie'],evenements:['Un événement en vue ?','question'],methode:['Tu restes aux commandes.','pense'],contact:['On en parle ?','surprise'],services:['Le reste, c\'est sur demande.','joie'],detail:['Une question ? Écrivez-nous !','joie']};
 let bt;const say=k=>{const x=SAY[k];if(!x)return;bub.textContent=x[0];mood(gs,x[1]);bub.classList.add('show');clearTimeout(bt);bt=setTimeout(()=>{bub.classList.remove('show');if(x[1]!=='pense')mood(gs,'joie')},4200)};
 let last='';const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.target.id!==last){last=e.target.id;say(last)}})},{rootMargin:'-45% 0px -45% 0px'});
 Object.keys(SAY).forEach(id=>{const el=$(id);if(el&&id!=='detail')io.observe(el)});
