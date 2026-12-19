@@ -7,6 +7,8 @@ shutil.copytree(os.path.join(base,'outils','fonts'),os.path.join(out,'fonts'))
 shutil.copy(os.path.join(base,'outils','fonts.css'),out)
 FAV='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#E8175D"/><ellipse cx="20" cy="18" rx="7" ry="4" fill="#fff" opacity=".5" transform="rotate(-30 20 18)"/><ellipse cx="25" cy="31" rx="6" ry="8" fill="#fff"/><ellipse cx="41" cy="31" rx="6" ry="8" fill="#fff"/><circle cx="26" cy="34" r="3.4" fill="#3A0D2B"/><circle cx="42" cy="34" r="3.4" fill="#3A0D2B"/><path d="M26 45q6 5 12 0" stroke="#3A0D2B" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>'
 open(os.path.join(out,'favicon.svg'),'w').write(FAV)
+# Image d'aperçu de partage (générée par outils/og-image.html, voir README)
+shutil.copy(os.path.join(base,'outils','og-image.png'),out)
 gf=re.compile(r'<link rel="preconnect" href="https://fonts.googleapis.com">\n?|<link rel="stylesheet" href="https://fonts.googleapis.com/[^"]*">')
 for n in ['index.html','mentions-legales.html','confidentialite.html']:
     s=open(os.path.join(base,n)).read()
@@ -14,8 +16,8 @@ for n in ['index.html','mentions-legales.html','confidentialite.html']:
     s=s.replace('</title>','</title>\n<link rel="stylesheet" href="fonts.css">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">',1)
     s=re.sub(r'<meta name="claude:search"[^>]*>\n?','',s)
     if n=='index.html':
-        s=s.replace('<title>Site vitrine ibMotion</title>','<title>ibmotion | Agence créative : sites, communication, Google et IA</title>\n<meta name="description" content="ibmotion met votre marque en mouvement : création de site internet, gestion de votre communication, fiche Google, automatisation de vos tâches et ateliers IA pour TPE, indépendants et créateurs. Paris, Île-de-France et à distance.">\n<link rel="canonical" href="https://ibmotion.fr/">\n<meta property="og:title" content="ibmotion | On met votre marque en mouvement">\n<meta property="og:description" content="Sites internet, communication, fiche Google, automatisation et IA pour TPE, indépendants et créateurs.">\n<meta property="og:url" content="https://ibmotion.fr/">\n<meta property="og:type" content="website">')
-        s=s.replace("document.title='Site vitrine ibMotion'","document.title='ibmotion | Agence créative : sites, communication, Google et IA'")
+        s=s.replace('<title>Site vitrine ibMotion</title>','<title>ibmotion | Pack Collabs : tes collabs au clair, du premier mail au paiement</title>\n<meta name="description" content="IBMOTION aide les créateurs de contenu et les petites équipes à suivre leurs propositions de marques, leurs livrables et leurs factures dans leurs propres outils. Pack Collabs : 2 h en visio. Coordination d\'événements sur devis.">\n<link rel="canonical" href="https://ibmotion.fr/">\n<meta property="og:title" content="Tes collabs au clair, du premier mail au paiement">\n<meta property="og:description" content="En visio, on met en place un suivi de tes collabs adapté à tes outils, puis tu apprends à l\'utiliser seule.">\n<meta property="og:url" content="https://ibmotion.fr/">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_FR">\n<meta property="og:site_name" content="ibmotion">\n<meta property="og:image" content="https://ibmotion.fr/og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Aperçu fictif d\'un tableau de suivi de collaborations avec trois marques">\n<meta name="twitter:card" content="summary_large_image">')
+        s=s.replace("document.title='Site vitrine ibMotion'","document.title='ibmotion | Pack Collabs : tes collabs au clair, du premier mail au paiement'")
         s=s.replace("document.title=s.t+' · ibMotion'","document.title=s.t+' | ibmotion'")
     open(os.path.join(out,n),'w').write(s)
 shutil.make_archive(out,'zip',out)
